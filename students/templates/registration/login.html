@@ -1,0 +1,40 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به سیستم دانشگاه</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #f1f3f5; }
+        .login-card { border: none; border-radius: 16px; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center" style="height: 100vh;">
+
+    <div class="card login-card shadow p-4" style="width: 420px; background-color: #ffffff;">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h3 class="text-primary fw-bold">🔐 ورود به حساب</h3>
+                <small class="text-muted">سیستم  مدیریت محصلین پوهنتون</small>
+            </div>
+            
+            <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">نام کاربری</label>            
+                    <input type="text" name="username" class="form-control" style="border-radius: 10px;" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">رمز عبور</label>
+                     <input type="password" name="password" class="form-control" style="border-radius: 10px;" required>
+                </div>
+    
+                     <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" style="border-radius: 10px;">ورود به پنل مدیریت</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
